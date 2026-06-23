@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TTS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="shortcut icon" href="/favicon">
+    <style>
+
+        body, html {
+            position: relative;
+            background-color: rgb(43, 71, 122);
+            color: white;
+        }
+        span {
+            padding: 5px;
+            border-radius: 10px;
+        }
+
+        #tmp {
+            display: none;
+        }
+
+        #twitch {
+            
+            justify-content: center;
+            display: flex;
+        }
+
+        #now {
+            margin-top: 50px;
+            display: flex;
+            justify-content: center;
+
+        }
+
+        .box {
+            /* margin-top: 30px; */
+            display: grid;
+            justify-content: center;
+            background-color: rgb(24, 39, 66);
+            padding: 20px;
+            /* border-radius: 10px; */
+            
+        }
+
+        table {
+            --bs-table-bg: rgb(24, 39, 66);
+            --bs-table-color: white;
+        }
+        .table {
+            --bs-table-bg: rgb(24, 39, 66); 
+            --bs-table-color: white;
+            --bs-table-hover-color:rgb(25 135 84);
+            border-color: rgb(43, 71, 122);
+        }
+        .table thead th {
+            border-bottom: rgb(43, 71, 122);
+        }
+        .table td, .table th {
+            border-top: rgb(43, 71, 122);
+        }
+        .card {
+            background-color: rgb(24, 39, 66);
+            color: white;
+        }
+        #tables {
+            display: grid; 
+            justify-content: center; 
+            grid-template-columns: auto auto; 
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    
+    <audio autoplay controls name="media" id="tmp">
+    </audio>
+    <nav class="navbar navbar-expand-sm bg-dark navbar-dark fixed-top" style="height: 50px;">
+        <a class="navbar-brand" href="/">
+            <img src="/brand" alt="logo">
+        </a>
+        <div class="dropdown">
+          <svg data-toggle="dropdown" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-three-dots-vertical nav-item " viewBox="0 0 16 16">
+              <path d="M9.5 13a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0m0-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0m0-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0"/>
+          </svg>
+        
+        <div class="dropdown-menu dropdown-menu-dark">
+          <a class="dropdown-item" href="#">Смерть</a>
+          <a class="dropdown-item" href="#">Смерть</a>
+          <a class="dropdown-item" href="#">Смерть</a>
+          <a class="dropdown-item" href="#">Смерть</a>
+          <a class="dropdown-item" href="#">Смерть</a>
+          <a class="dropdown-item" href="#">Смерть</a>
+          <a class="dropdown-item" href="#">Смерть</a>
+          <a class="dropdown-item" href="#">Смерть</a>
+          <a class="dropdown-item" href="#">Смерть</a>
+          <a class="dropdown-item" href="#">Смерть</a>
+          <a class="dropdown-item" href="#">Смерть</a>
+          <a class="dropdown-item" href="#">Смерть</a>
+          <a class="dropdown-item" href="#">Смерть</a>
+          <a class="dropdown-item" href="#">Смерть</a>
+          <a class="dropdown-item" href="#">Смерть</a>
+          <a class="dropdown-item" href="#">Смерть</a>
+          <a class="dropdown-item" href="#">Смерть</a>
+          <a class="dropdown-item" href="#">Смерть</a>
+          <a class="dropdown-item" href="#">Смерть</a>
+          <a class="dropdown-item" href="#">Смерть</a>
+          <a class="dropdown-item" href="#">Смерть</a>
+        </div>
+      </div>
+        <!-- <button class="btn btn-danger">Выключить компьютер</button> -->
+    </nav>
+    <h1 class="display-1 text-center mt-5">Twitch TTS ватахеел</h1>
+    <!-- <div style="display: grid; justify-content: center; margin-bottom: 50px;"> -->
+        <div class="box rounded-sm shadow">
+            <div id="twitch" class="input-group">
+                <input type="text" id="twitchid" placeholder="Twitch" class="form-control rounded-left">
+                <div class="input-group-append">
+                    <button class="btn btn-success" onclick="post('/changetwitch', {
+                        'twitch': document.getElementById('twitchid').value
+                        })">Save</button>
+                </div>
+            </div>
+            <label for="vol" style="text-align: center; margin-top: 50px;">Volume</label>
+            <input class="form-control-range" id="vol" type="range" max="100" min="0" onchange="post('/changevolume', {
+                'volume': this.value
+                })">
+        </div>
+    <div id="tables">
+    <div>
+        <div class="box container rounded-top shadow" style="justify-content: center;">
+            <div style="margin-bottom: 30px;" class="input-group">
+                <input type="text" id="addviewer" placeholder="Add viewer" class="form-control rounded-left">
+                <div class="input-group-append">
+                <button class="btn btn-success" onclick="post('/addviewer', {
+                    'viewer': document.getElementById('addviewer').value
+                    })">Add</button>
+                </div>
+            </div>
+        </div>
+        <table class="table table-hover shadow">
+            <thead>
+                <tr>
+                    <th>Viewer</th>
+                    <th>Voice</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody id="viewers"></tbody>
+        </table>
+    </div>
+    <div style="margin-left: 10px;">
+        <table class="table table-hover shadow">
+            <thead>
+                <tr>
+                    <th>Voice</th>
+                    <th>Gender</th>
+                    <th>Speed</th>
+                    <th>Up key</th>
+                </tr>
+            </thead>
+            <tbody id="speakers"></tbody>
+        </table>
+    </div>
+    </div>
+    </div>
+    </div>
+    <div style="display: grid; justify-content: center; margin-bottom: 50px;">
+        <div class="card shadow mb-1">
+            <img class="card-img-top" src="/sanya">
+            <div class="card-body">
+                <h4 class="card-title">Саня оверфлоу</h4>
+                <p class="card-text">Полубог сам саня оверфлоу во плоти</p>
+                <a href="#" class="btn btn-primary">Пожертвовать все деньги сане</a>
+            </div>
+        </div>
+        <div class="card shadow mb-1">
+        <img class="card-img-top" src="/dimas" style="width: 407px;">
+        <div class="card-body">
+            <h4 class="card-title">Диманчик aka wensday adams</h4>
+            <p class="card-text">Топ 1 твич стример дота 2<br> он обязательно сделает карту</p>
+            <a href="#" class="btn btn-primary">Забрать все деньги у димаса</a>
+            </div>
+    </div>
+  </div>
+<!-- Footer -->
+<footer class="bg-dark text-center ">
+    <!-- Grid container -->
+    <div class="container p-4">
+  
+      <!-- Section: Social media -->
+      <section class="mb-4">
+        <!-- Facebook -->
+        <!-- <a class="btn btn-primary btn-floating m-1" style="background-color: #6e3fa9" href="#!" role="button"><i class="fab fa-facebook-f"></i></a> -->
+        <img src="/viber" style="width: 30px; height: 30px;" class="rounded-circle">
+        <!-- Twitter -->
+        <!-- <a class="btn btn-primary btn-floating m-1" style="background-color: #55acee" href="#!" role="button"><i class="fab fa-twitter"></i></a> -->
+        <img src="/skype" style="width: 30px; height: 30px;" class="rounded-circle">
+        <!-- Google -->
+        <!-- <a class="btn btn-primary btn-floating m-1" style="background-color: #dd4b39" href="#!" role="button"><i class="fab fa-google"></i></a> -->
+        <img src="/gosuslugi" style="width: 30px; height: 30px;" class="rounded-circle">
+        <!-- Instagram -->
+        <!-- <a class="btn btn-primary btn-floating m-1" style="background-color: #ac2bac" href="#!" role="button"><i class="fab fa-instagram"></i></a> -->
+        <img src="/odnoclassniki" style="width: 30px; height: 30px;" class="rounded-circle">
+        <img src="/icq" style="width: 30px; height: 30px;" class="rounded-circle">
+      </section>
+      <!-- Section: Social media -->
+
+      <!-- Section: Text -->
+      <section class="mb-4">
+        <p>
+            Не пропускайте ни одного важного обновления от ООО Сани Оверфлоу!<br>
+            Будьте в курсе последних новостей, акций и специальных предложений!
+        </p>
+      </section>
+      <!-- Section: Text -->
+    </div>
+    <!-- Grid container -->
+  
+    <!-- Copyright -->
+    <div class="text-center p-3" style="background-color: rgba(0, 0, 0, 0.2)">
+      © 2024 Sanya overflow inc
+    </div>
+    <!-- Copyright -->
+  
+  </footer>
+  <!-- Footer -->
+    <script src="https://code.jquery.com/jquery-3.4.1.slim.min.js" integrity="sha384-J6qa4849blE2+poT4WnyKhv5vZF5SrPo0iEjwBvKU7imGFAV0wwj1yYfoRSJoZ+n" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.min.js"></script>
+    <script>
+        function post(url, data, checkinput=true) {
+            if (url == "/tmp") {
+                fetch("/tmp",
+                {
+                    method: "POST",
+                    headers: {"Content-Type": "application/octet-stream"},
+                    body: data.bytes
+                })
+                .then((response) => response.blob())
+                .then((data) => play_mp3(data))
+            } else {
+                fetch(url,
+                {
+                    method: "POST",
+                    headers: {"Content-Type": "application/json"},
+                    body: JSON.stringify(data)
+                })
+                .then((response) => response.json())
+                .then((data) => updater(data))
+            }
+            
+        }
+        function updater(data, checkinput=true) {
+            opt = ``;
+            for (let i = 0; i < data.speakers.length; i++) {
+                opt += `<option value="${data.speakers[i]}">${data.speakers[i]}</option>`;
+            }
+            // document.getElementById("speakers").innerHTML = opt;
+            // document.getElementById("speakers").value = data.speaker;
+
+            
+
+            if (checkinput) {
+                document.getElementById("twitchid").value = data.twitch;
+                document.getElementById("vol").value = data.volume;
+                document.querySelector('audio').volume = data.volume/100;
+                viewers = ``;
+                for (let i in data.viewers) {
+                    viewers += `
+                    <tr>
+                        <td id="viewer_${i}" class="align-middle text-truncate" style="max-width: 78px">${i}</td>
+                        <td class="align-middle">
+                            <select class="custom-select" id="${i}" style="margin: 13px;" onchange="post('/updatespeakers', {
+                                'viewer': document.getElementById('viewer_${i}').innerHTML,
+                                'voice': this.value
+                            }, false)" onchange="post('/changeviewervoice', {
+                                'voice': this.value, 
+                                'viewer': document.getElementById('viewer_${i}').innerHTML
+                            })"></select>
+                        </td>
+
+                        <td class="align-middle">
+                            <button class="btn btn-danger" style="margin: 10px;" onclick="post('/delviewer', {
+                                'viewer': '${i}'
+                            })">Delete</button>
+                        </td>
+                    </tr>`;
+                }
+                document.getElementById("viewers").innerHTML = viewers;
+                for (let i in data.viewers) {
+                    document.getElementById(`${i}`).innerHTML = opt;
+                    document.getElementById(`${i}`).value = data.viewers[i];
+                }
+                let models = ``;
+                for (let i in data.models) {
+                    models += `
+                    <tr>
+                        <td id="model_${i}" class="align-middle text-truncate" style="max-width: 78px">${i}</td>
+                        <td class="align-middle">
+                            <select class="custom-select" id="${i}" style="margin: 13px;" onchange="post(
+                                '/changemodelvoice',
+                                {'voice': this.value, 'model': '${i}'}, false
+                            )">
+                                <option value="ru-RU-DmitryNeural-Male">ru-RU-DmitryNeural-Male</option>
+                                <option value="ru-RU-SvetlanaNeural-Female">ru-RU-SvetlanaNeural-Female</option>
+                            </select>
+                        </td>
+                        
+                        <td class="align-middle">
+                            <input type="range", min="-30" max="30" id="model_speed_${i}"
+                                onchange="post(
+                                '/changemodelspeed',
+                                {'speed': this.value, 'model': '${i}'}
+                                )"
+                            ><span id="model_speed_text_${i}"></span>
+                        </td>
+
+                        <td class="align-middle">
+                            <input type="range", min="-10" max="10" id="model_upkey_${i}"
+                                onchange="post(
+                                '/changemodelupkey',
+                                {'f0_up_key': this.value, 'model': '${i}'}
+                                )"
+                            ><span id="model_upkey_text_${i}"></span>
+                        </td>
+                    </tr>`;
+                }
+                document.getElementById("speakers").innerHTML = models;
+                for (let i in data.models) {
+                    document.getElementById(`${i}`).value = data.models[i]["tts_voice"];
+                    document.getElementById(`model_speed_${i}`).value = data.models[i]["speed"];
+                    document.getElementById(`model_upkey_${i}`).value = data.models[i]["f0_up_key"];
+
+                    document.getElementById(`model_speed_text_${i}`).innerHTML = data.models[i]["speed"];
+                    document.getElementById(`model_upkey_text_${i}`).innerHTML = data.models[i]["f0_up_key"];
+                }
+            }
+            
+            
+        }
+
+        function checkFocus() {
+            let inputs = document.getElementsByTagName("input");
+            let selects = document.getElementsByTagName("select");
+            
+            for (let i = 0; i < inputs.length; i++) {
+                if (document.activeElement === inputs[i]) {
+                    return true
+                }
+            }
+            for (let i = 0; i < selects.length; i++) {
+                if (document.activeElement === selects[i]) {
+                    return true
+                }
+            }
+            return false
+        }
+
+        function play_mp3(data) {
+            const blobUrl = URL.createObjectURL(data);
+            const audioElement = document.getElementById("tmp");
+            audioElement.src = blobUrl;
+            
+        audioElement.play().then(() => {
+            console.log("Playback started successfully.");
+        }).catch(error => {
+            console.log("Playback failed due to autoplay policy:", error);
+        });
+        }
+
+        const socket = io();
+
+        socket.on('my_event', function(data) {
+            post(data.url, data.content);
+        });
+        post("/", {});
+    </script>
+
+</body>
+</html>
